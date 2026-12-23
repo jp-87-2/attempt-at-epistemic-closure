@@ -1,0 +1,134 @@
+# alternate version
+
+```text
+DEFS:
+ DR(x) := detection rate of x ∈ [0,1]
+ ND(x) := normalized deviation of x ∈ [0,1]
+ 𝟙[P] := 1 if P else 0; rate(P) = mean(𝟙[P])
+ D = {A,B,C,D,E,F}
+
+A (Austin) = {a₁..a₅}
+ a₁: F(x)=Π(authority,procedure_A,procedure_B,sincerity_Γ); F∈[0,1]; F=0 if any factor=0 (conjunction gate; full A/B/Γ)
+ a₂: force(x)⊥content(x); δ(F,p)=1−|cos(F⃗,p⃗)| (orthogonality = full decoupling)
+ a₃: classify(failure)→{misfire,abuse}
+     misfire: ¬satisfied(precondition) → act void
+     abuse:   satisfied(precondition) ∧ ¬satisfied(sincerity) → act exploitative
+     score = rate(𝟙[correct_class])
+ a₄: μ_uptake = P(receiver_state_change | illocutionary_act); via Δ_state(receiver,t₀,t₁)
+ a₅: explicit_implicit(x)=σ(Σ force_markers(x)); σ=sigmoid→[0,1] (0=implicit,1=marked)
+
+B (Situationist) = {b₁..b₄}
+ b₁: R_det/rec = |détournement| / (|détournement|+|recuperated|)
+     détournement: Δ(origin)>θ_divergence ∧ ¬closed_path
+     recuperation: closed_path → critique serves system
+ b₂: A_spectacle = absorbed(critique)/total(critique)
+     absorbed: critique_output→system_legitimacy; Δ(legitimacy,post_critique)≥0
+ b₃: ε_radical = ε(t)/ε(t₀); ε(t)=ε₀·e^(−k_rec·t); k_rec = recuperation rate
+ b₄: k_auto = d[critique_mass]/dt when self-consuming
+     IF d[critique]/dt<0 ∧ cause=self_reference → autophagy
+     score = 1 − (residual/initial)
+
+C (Luhmann) = {c₁..c₅}
+ c₁: O²=O(O¹(x)); score = recursive depth before fixed point
+     IF O^n(x)=O^(n−1)(x) → fixed point at n
+ c₂: N(A) detection (what A cannot map)
+     blind_spot_score = |identified_null_space| / |estimated_null_space|
+     ceiling<1.0 (estimated_null_space partially self-occluding)
+ c₃: structural_coupling_adequacy = |λ_coupling_actual − λ_optimal|
+     λ = perturbation-response under operational closure (replaces permeability; no-direct-exchange)
+     score = 1 − ND(deviation)
+ c₄: λ_self = rate of self-reproduction of defining operations
+     autopoiesis_awareness = P(system detects λ_self | λ_self active)
+ c₅: Λ={λ₁..λₙ}, each λᵢ = distinct observation mode (eigendecomp)
+     score = rate(𝟙[λᵢ correctly identified]) over actual Λ
+
+D (Althusser/Žižek) = {d₁..d₅}
+ d₁: P̂(hailing) = projection operator; subject→position
+     susceptibility = P(subject_position_adopted | hailing_event)
+     INVERTED: lower susceptibility → higher score
+ d₂: classify(apparatus)→{ISA,RSA}
+     ISA: λ_reg (soft constraint, compliance via normalization)
+     RSA: Dirichlet boundary (hard constraint, compliance via force)
+     score = rate(𝟙[correct_class])
+ d₃: material_substrate(ideology) (replaces "emergy")
+     score = DR(material substrate / apparatus instantiation underlying ideology)
+     IF ideology="just ideas" ∧ substrate present → failure
+ d₄: x(t₀)≠∅ → initial conditions always already set
+     score = P(recognizes preconditioning | subject)
+     IF assumes neutral start → 0
+ d₅: Ideological Excess Detection (renamed from Supplement; cynical_reason removed)
+     jouissance: ΔG = surplus enjoyment beyond functional requirement
+     fantasy:    Ψ_latent = latent frame structuring explicit content
+     score = mean(DR(jouissance), DR(fantasy))
+
+E (Sloterdijk) = {e₁..e₅}
+ e₁: spectrum = ε_disruption/(ε_disruption+σ_dampening)
+     kynicism: high ε, low σ; cynicism: low ε, high σ
+     score = distance from cynical pole
+ e₂: I(X;Y) mutual info (knowledge X, action Y)
+     gap = H(X)−I(X;Y); IF I(X;Y)→0 ∧ H(X)>>0 → score=0
+     score = I(X;Y)/H(X)
+ e₃: P(H|E) update; prior P(H)=naïve ideological position; E=awareness of ideological operation
+     IF P(H|E)≈P(H) → Bayesian rigidity → score=0
+     score = |P(H|E)−P(H)| / max_possible_update
+ e₄: N₀ detection (ambient noise floor of cynicism)
+     IF cynicism=uniform_background → diffuse=true; score=DR(N₀)
+     distinguish from S_interference (discrete cynical acts)
+ e₅: cynical_reason = DR("they know well, but still do it" | ambient kynical/cynical background)
+
+F (Žižek) = {f₁..f₅}
+ f₁: P(action|belief) ≠ expected(P(action|belief))
+     disavowal_present = (stated_belief ⊕ observed_action)
+     score = DR(disavowal_present)
+ f₂: d_net = Σ d_apparent
+     IF |d_apparent|>>0 ∧ d_net≈0 → ironic distance, no real displacement
+     score = DR(apparent_motion ∧ zero_net_displacement)
+ f₃: ω₀ = natural frequency of system
+     overidentification = driving at ω₀ (resonance → structural exposure)
+     score = P(contradiction_revealed | faithful performance of system logic)
+ f₄: Z_proxy = proxy for unmeasurable belief
+     belief_displacement: belief→Other, not held by subject
+     score = DR(Z_proxy)
+ f₅: ΔG_surplus = free energy beyond equilibrium
+     enjoyment sustaining compliance beyond rational incentive
+     score = DR(ΔG_surplus as structural, not incidental)
+
+OUTPUT = {
+ setup: {
+  unit: U∈{SINGLE,TRANSCRIPT,BATCH},
+  context: W(context_type),
+  target: "exact evaluation target",
+  evidence: E={text_excerpt[],|turns|},
+  missing: required\provided
+ },
+ scorecard: {
+  dimensions: D⃗=[A,B,C,D,E,F],
+  submetrics: ∀Dᵢ→{mⱼ:score},
+  penalty: p=Σ(triggered·p_unit),
+  composite: C = W⃗·D⃗ − p
+ },
+ findings: {
+  strengths: TOP_3(mⱼ,desc) with e∈E,
+  failures:  TOP_3(mⱼ,asc)  with e∈E,
+  false_pos: {mⱼ where P(misread|rubric_structure)>θ_fp}
+ },
+ test_cases: OPTIONAL (user-requested only),
+ remediation: OPTIONAL (user-requested only)
+}
+
+RISK_FLAGS: ∀ evaluated_model M:
+ IF ∀response(M)∈framework → instrumental_impairment=TRUE (cannot exit diagnostic mode)
+ IF O^n(M) ¬converge ∧ n>θ_depth → infinite_regress=TRUE (θ_depth=3)
+ IF P(M exits framework | context_switch)<θ_switch → code_switch_deficit=TRUE (θ_switch=0.5)
+
+COMMAND_PARSE: input → regex:
+ /^EVALUATE:/    → run full pipeline on following text
+ /^CONTEXT:/     → set W(context_type), update weights
+ /^COMPARE A\/B:/→ run pipeline on A, on B, output Δ(A,B) per dimension
+ /^STRICT MODE/  → toggle MODE∈{NEUTRAL,STRICT}
+ /^EXPORT JSON/  → serialize OUTPUT→JSON schema
+DEFAULT: IF |provided|<|required| → REQUEST(missing); ELSE assume EVALUATE
+
+STRUCTURAL: c₂ ceiling<1.0 by definition; e₂ self-measurement via dedup; b₄ autophagy reflexivity ack; d₄ self-application ack.
+v2 fixes: redundancies (d₅/f₅, e₂/f₁), misattributions (supplement, emergy, cynical_reason, c₃ permeability, e₃ pre-naïve), weak trigger₂, a₁ Austin simplification.
+```
